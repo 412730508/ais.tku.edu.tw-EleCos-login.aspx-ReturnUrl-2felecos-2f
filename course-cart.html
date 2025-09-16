@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>選課清單 - 淡江大學選填課程網站</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>淡江大學選填課程網站</h1>
+        <div>選課清單</div>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">首頁</a></li>
+            <li><a href="course-search.html">課程查詢</a></li>
+            <li><a href="course-cart.html" class="active">選課清單</a></li>
+            <li><a href="my-schedule.html">我的課表</a></li>
+            <li><a href="announcements.html">公告</a></li>
+            <li><a href="login.html">登入</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <h2>選課清單</h2>
+        <p>請檢查以下課程是否有時間衝突或條件限制，確認無誤後可提交選課。</p>
+        
+        <div id="cartSummary" class="student-info" style="display: none;">
+            <h3>選課統計</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>課程數量：</strong><span id="courseCount">0</span> 門
+                </div>
+                <div class="info-item">
+                    <strong>總學分：</strong><span id="totalCredits">0</span> 學分
+                </div>
+                <div class="info-item">
+                    <strong>時間衝突：</strong><span id="conflictWarning">無</span>
+                </div>
+                <div class="info-item">
+                    <strong>條件檢查：</strong><span id="prerequisiteWarning">通過</span>
+                </div>
+            </div>
+        </div>
+        
+        <div id="courseCartList"></div>
+        
+        <div id="conflictDetails" style="display: none;">
+            <div class="alert alert-danger">
+                <h4>⚠️ 時間衝突警告</h4>
+                <ul id="conflictList"></ul>
+            </div>
+        </div>
+        
+        <div id="prerequisiteDetails" style="display: none;">
+            <div class="alert alert-warning">
+                <h4>⚠️ 先修課程警告</h4>
+                <ul id="prerequisiteList"></ul>
+            </div>
+        </div>
+        
+        <div id="cartActions" style="text-align: center; margin-top: 2rem; display: none;">
+            <button class="btn btn-success" onclick="submitCourseSelection()" id="submitBtn">
+                提交選課申請
+            </button>
+            <button class="btn btn-secondary" onclick="clearCart()">
+                清空選課清單
+            </button>
+            <a href="course-search.html" class="btn">
+                繼續選課
+            </a>
+        </div>
+    </div>
+    
+    <footer>
+        &copy; 2024 淡江大學課務單位 | 本系統僅供教學與模擬使用
+    </footer>
+    
+    <script src="courses-data.js"></script>
+    <script src="course-cart.js"></script>
+</body>
+</html>

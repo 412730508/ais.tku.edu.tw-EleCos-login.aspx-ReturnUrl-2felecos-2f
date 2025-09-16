@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公告 - 淡江大學選填課程網站</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>淡江大學選填課程網站</h1>
+        <div>系統公告</div>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">首頁</a></li>
+            <li><a href="course-search.html">課程查詢</a></li>
+            <li><a href="course-cart.html">選課清單</a></li>
+            <li><a href="my-schedule.html">我的課表</a></li>
+            <li><a href="announcements.html" class="active">公告</a></li>
+            <li><a href="login.html">登入</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <h2>系統公告</h2>
+        
+        <div class="announcement-categories">
+            <button class="btn" onclick="filterAnnouncements('all')" id="allBtn">全部公告</button>
+            <button class="btn btn-secondary" onclick="filterAnnouncements('important')" id="importantBtn">重要公告</button>
+            <button class="btn btn-secondary" onclick="filterAnnouncements('system')" id="systemBtn">系統維護</button>
+            <button class="btn btn-secondary" onclick="filterAnnouncements('course')" id="courseBtn">課程異動</button>
+        </div>
+        
+        <div id="announcementsList"></div>
+    </div>
+    
+    <footer>
+        &copy; 2024 淡江大學課務單位 | 本系統僅供教學與模擬使用
+    </footer>
+    
+    <script src="announcements.js"></script>
+</body>
+</html>

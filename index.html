@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>淡江大學選填課程網站</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>淡江大學選填課程網站</h1>
+        <div>提供即時、完整、友善的課程查詢與選課服務</div>
+        <div class="user-info" id="userInfo" style="display: none;">
+            <span>歡迎，<span id="userName"></span> 同學</span>
+            <button onclick="logout()">登出</button>
+        </div>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html" class="active">首頁</a></li>
+            <li><a href="course-search.html">課程查詢</a></li>
+            <li><a href="course-cart.html">選課清單</a></li>
+            <li><a href="my-schedule.html">我的課表</a></li>
+            <li><a href="announcements.html">公告</a></li>
+            <li><a href="login.html" id="loginLink">登入</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <div class="intro">
+            <h2>歡迎來到淡江大學選填課程平台</h2>
+            <p>本平台協助學生查詢課程、檢查衝堂、加退選與學分統計，並提供即時公告與提醒，讓您的課程規劃更輕鬆！</p>
+        </div>
+
+        <div class="student-info" id="studentInfo" style="display: none;">
+            <h3>個人資訊</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>學號：</strong><span id="studentId"></span>
+                </div>
+                <div class="info-item">
+                    <strong>系所：</strong><span id="department"></span>
+                </div>
+                <div class="info-item">
+                    <strong>年級：</strong><span id="grade"></span>
+                </div>
+                <div class="info-item">
+                    <strong>已選學分：</strong><span id="currentCredits">0</span>
+                </div>
+                <div class="info-item">
+                    <strong>可選學分：</strong><span id="maxCredits">25</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-links">
+            <a href="course-search.html">課程查詢</a>
+            <a href="course-cart.html">選課清單 <span class="cart-count" id="cartCount">0</span></a>
+            <a href="my-schedule.html">我的課表</a>
+        </div>
+
+        <div class="quick-stats" id="quickStats" style="display: none;">
+            <h3>快速統計</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" id="totalCourses">0</div>
+                    <div class="stat-label">已選課程</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="conflictCount">0</div>
+                    <div class="stat-label">時間衝突</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="remainingCredits">25</div>
+                    <div class="stat-label">剩餘學分</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="announcements">
+            <h2>最新公告</h2>
+            <ul class="announcement-list">
+                <li><span class="date">2024/06/15</span> 【重要】113學年度第1學期選課系統將於6/20 09:00開放</li>
+                <li><span class="date">2024/06/14</span> 【提醒】請於選課前確認先修/年級限制，避免選課失敗</li>
+                <li><span class="date">2024/06/13</span> 【系統維護】6/19 22:00~24:00系統暫停服務</li>
+                <li><span class="date">2024/06/12</span> 【新增】新增英語授課課程標示功能</li>
+            </ul>
+            <div class="view-all">
+                <a href="announcements.html">查看所有公告</a>
+            </div>
+        </div>
+    </div>
+    <footer>
+        &copy; 2024 淡江大學課務單位 | 本系統僅供教學與模擬使用
+    </footer>
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

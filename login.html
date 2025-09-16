@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登入 - 淡江大學選填課程網站</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>淡江大學選填課程網站</h1>
+        <div>學生登入</div>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">首頁</a></li>
+            <li><a href="course-search.html">課程查詢</a></li>
+            <li><a href="course-cart.html">選課清單</a></li>
+            <li><a href="my-schedule.html">我的課表</a></li>
+            <li><a href="announcements.html">公告</a></li>
+            <li><a href="login.html" class="active">登入</a></li>
+        </ul>
+    </nav>
+    
+    <div class="login-container">
+        <form class="login-form" onsubmit="return handleLogin(event)">
+            <h2>學生登入</h2>
+            
+            <div class="form-group">
+                <label for="studentId">學號</label>
+                <input type="text" id="studentId" name="studentId" required placeholder="請輸入學號">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">密碼</label>
+                <input type="password" id="password" name="password" required placeholder="請輸入密碼">
+            </div>
+            
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="rememberMe"> 記住我
+                </label>
+            </div>
+            
+            <button type="submit" class="btn" style="width: 100%;">登入</button>
+            
+            <div style="text-align: center; margin-top: 1rem; color: #666;">
+                <p>測試帳號：</p>
+                <p>學號：410123456 密碼：password</p>
+                <p>學號：410123457 密碼：password</p>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="#" style="color: #2d5fa4; text-decoration: none;">忘記密碼？</a> |
+                <a href="#" style="color: #2d5fa4; text-decoration: none;">第一次使用？</a>
+            </div>
+        </form>
+    </div>
+    
+    <footer>
+        &copy; 2024 淡江大學課務單位 | 本系統僅供教學與模擬使用
+    </footer>
+    
+    <script src="auth.js"></script>
+</body>
+</html>

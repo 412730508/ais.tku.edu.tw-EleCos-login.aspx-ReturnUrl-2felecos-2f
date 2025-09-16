@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的課表 - 淡江大學選填課程網站</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>淡江大學選填課程網站</h1>
+        <div>我的課表</div>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">首頁</a></li>
+            <li><a href="course-search.html">課程查詢</a></li>
+            <li><a href="course-cart.html">選課清單</a></li>
+            <li><a href="my-schedule.html" class="active">我的課表</a></li>
+            <li><a href="announcements.html">公告</a></li>
+            <li><a href="login.html">登入</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <h2>我的課表</h2>
+        
+        <div class="student-info">
+            <h3>課程統計</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>已選課程：</strong><span id="totalCourses">0</span> 門
+                </div>
+                <div class="info-item">
+                    <strong>總學分：</strong><span id="totalCredits">0</span> 學分
+                </div>
+                <div class="info-item">
+                    <strong>必修課程：</strong><span id="requiredCourses">0</span> 門
+                </div>
+                <div class="info-item">
+                    <strong>選修課程：</strong><span id="electiveCourses">0</span> 門
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin: 2rem 0; text-align: center;">
+            <button class="btn" onclick="showScheduleView()" id="scheduleBtn">課表檢視</button>
+            <button class="btn btn-secondary" onclick="showListView()" id="listBtn">清單檢視</button>
+            <a href="course-search.html" class="btn btn-success">繼續選課</a>
+        </div>
+        
+        <div id="scheduleView">
+            <h3>週課表</h3>
+            <div class="schedule-container">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th class="time-slot">節次</th>
+                            <th>星期一</th>
+                            <th>星期二</th>
+                            <th>星期三</th>
+                            <th>星期四</th>
+                            <th>星期五</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleTableBody">
+                        <!-- 動態生成課表 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div id="listView" style="display: none;">
+            <h3>課程清單</h3>
+            <div id="courseList"></div>
+        </div>
+        
+        <div id="emptySchedule" style="display: none;">
+            <div class="alert alert-warning">
+                <h3>尚未選課</h3>
+                <p>您目前沒有已選的課程，請到<a href="course-search.html" style="color: #2d5fa4;">課程查詢</a>頁面開始選課。</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        &copy; 2024 淡江大學課務單位 | 本系統僅供教學與模擬使用
+    </footer>
+    
+    <script src="courses-data.js"></script>
+    <script src="my-schedule.js"></script>
+</body>
+</html>
